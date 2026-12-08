@@ -48,12 +48,3 @@ The comparison below uses dataset papers and official project pages as primary s
 2. **HOT3D is the strongest independent 3D validation dataset of these three.** Its hand and object poses are motion-capture-derived, and the dataset provides 3D hand, object and camera tracking. Its scanned object models make it particularly useful for evaluating hand-object tracking.
 
 3. **Ego4D's scale comes with a different kind of supervision.** Its major strength is dense natural-language narration across thousands of hours of naturalistic activity. Its native capture resolution varies by device, and its standardized video is 30 FPS. It is not a substitute for a dataset with calibrated per-frame 3D hand annotations.
-
-## 4. Dataset Selection for Ego2Sim
-
-| Project stage | Preferred dataset | Reason |
-|---|---|---|
-| Stage 1: Data quality audit | EgoDex | Large manipulation-focused collection with paired videos and pose annotations |
-| Stage 2: Data harvesting | EgoDex | 194 tasks, language metadata and measurable hand visibility/confidence |
-| Stage 3: Hand-model benchmark | HOT3D | Independent 3D reference annotations for hands and objects |
-| Stage 4: World-frame analysis | HOT3D + EgoDex | HOT3D for stronger validation; EgoDex for scale and ARKit-provided camera/world transforms |
