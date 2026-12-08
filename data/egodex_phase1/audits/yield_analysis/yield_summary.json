@@ -1,0 +1,156 @@
+{
+  "method": "Heuristic frame-level yield estimate. No frame-level ground-truth usable intervals are available.",
+  "thresholds": {
+    "blur_min": 3.36542650248256,
+    "activity_min": 1.2204662422839505,
+    "motion_max": 0.09458812542588539,
+    "exposure_max": 0.05
+  },
+  "profiles": {
+    "hand_trajectory_supervision": {
+      "clips": 50,
+      "total_seconds": 773.2333333333333,
+      "evaluated_seconds": 759.8333333333335,
+      "usable_seconds": 550.0333333333333,
+      "unevaluated_seconds": 13.399999999999864,
+      "evaluation_coverage": 0.9826701728671813,
+      "yield_fraction_of_evaluated_seconds": 0.723886817284492,
+      "yield_percent": 72.3886817284492,
+      "bootstrap_95_ci_percent": [
+        63.63725022984148,
+        78.21272603627308
+      ]
+    },
+    "action_segmentation": {
+      "clips": 50,
+      "total_seconds": 773.2333333333333,
+      "evaluated_seconds": 763.2333333333336,
+      "usable_seconds": 713.5,
+      "unevaluated_seconds": 9.999999999999773,
+      "evaluation_coverage": 0.9870672931844638,
+      "yield_fraction_of_evaluated_seconds": 0.9348386251473989,
+      "yield_percent": 93.4838625147399,
+      "bootstrap_95_ci_percent": [
+        88.63573763538847,
+        97.82530892823523
+      ]
+    }
+  },
+  "manual_tag_counts": {
+    "ok": 41,
+    "camera_angle": 8,
+    "occlusion": 1,
+    "lighting": 1
+  },
+  "manual_usability_rating_counts": {
+    "1": 1,
+    "3": 1,
+    "4": 13,
+    "5": 35
+  },
+  "exploratory_spearman_yield_vs_manual_rating": 0.2787795344999729,
+  "good_examples_hand_trajectory": [
+    {
+      "clip_id": "arrange_topple_dominoes/0",
+      "task": "arrange_topple_dominoes",
+      "yield_fraction": 1.0,
+      "evaluation_coverage": 0.9200000000000002,
+      "tags": "ok",
+      "usability_1to5": 5,
+      "notes": "Clip was short but it served it's purpose"
+    },
+    {
+      "clip_id": "assemble_disassemble_furniture_bench_chair/24",
+      "task": "assemble_disassemble_furniture_bench_chair",
+      "yield_fraction": 1.0,
+      "evaluation_coverage": 0.9090909090909092,
+      "tags": "ok",
+      "usability_1to5": 5,
+      "notes": null
+    },
+    {
+      "clip_id": "assemble_disassemble_furniture_bench_chair/34",
+      "task": "assemble_disassemble_furniture_bench_chair",
+      "yield_fraction": 1.0,
+      "evaluation_coverage": 0.9591836734693877,
+      "tags": "ok",
+      "usability_1to5": 5,
+      "notes": null
+    },
+    {
+      "clip_id": "stack/16",
+      "task": "stack",
+      "yield_fraction": 1.0,
+      "evaluation_coverage": 0.9104477611940299,
+      "tags": "ok",
+      "usability_1to5": 5,
+      "notes": null
+    },
+    {
+      "clip_id": "scoop_dump_ice/58",
+      "task": "scoop_dump_ice",
+      "yield_fraction": 1.0,
+      "evaluation_coverage": 0.911764705882353,
+      "tags": "ok",
+      "usability_1to5": 5,
+      "notes": null
+    }
+  ],
+  "bad_examples_hand_trajectory": [
+    {
+      "clip_id": "clean_surface/1",
+      "task": "clean_surface",
+      "yield_fraction": 0.1428571428571428,
+      "evaluation_coverage": 0.9800000000000001,
+      "tags": "lighting, camera_angle",
+      "usability_1to5": 4,
+      "notes": null
+    },
+    {
+      "clip_id": "arrange_topple_dominoes/5",
+      "task": "arrange_topple_dominoes",
+      "yield_fraction": 0.1990049751243781,
+      "evaluation_coverage": 0.9804878048780489,
+      "tags": "camera_angle",
+      "usability_1to5": 4,
+      "notes": "hands left the frame a little bit in several instants"
+    },
+    {
+      "clip_id": "basic_fold/8",
+      "task": "basic_fold",
+      "yield_fraction": 0.2666666666666666,
+      "evaluation_coverage": 0.8677685950413223,
+      "tags": "camera_angle",
+      "usability_1to5": 4,
+      "notes": "hands left the frame"
+    },
+    {
+      "clip_id": "basic_fold/19",
+      "task": "basic_fold",
+      "yield_fraction": 0.39215686274509814,
+      "evaluation_coverage": 0.8947368421052632,
+      "tags": "camera_angle",
+      "usability_1to5": 4,
+      "notes": null
+    },
+    {
+      "clip_id": "fold_stack_unstack_unfold_cloths/7",
+      "task": "fold_stack_unstack_unfold_cloths",
+      "yield_fraction": 0.42857142857142855,
+      "evaluation_coverage": 0.9800000000000001,
+      "tags": "camera_angle",
+      "usability_1to5": 4,
+      "notes": "right hand sometimes leaves the frame a bit, partially"
+    }
+  ],
+  "limitations": [
+    "Manual review is clip-level, not frame-level.",
+    "Thresholds are heuristic quantiles, not calibrated against labelled intervals.",
+    "No independent held-out validation cohort exists.",
+    "MediaPipe hand detection is a visibility proxy, not hand-pose ground truth.",
+    "Frame difference is an activity proxy, not definitive idle detection.",
+    "Global motion is a camera-stability proxy and may include scene motion.",
+    "Yield is conditional on the selected task profile and thresholds.",
+    "The 50-clip pilot is not necessarily representative of all EgoDex footage."
+  ]
+}

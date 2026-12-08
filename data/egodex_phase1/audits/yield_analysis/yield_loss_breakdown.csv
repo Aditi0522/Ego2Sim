@@ -1,0 +1,15 @@
+profile,failure_check,overlapping_failed_seconds,first_failure_seconds
+hand_trajectory_supervision,hands_visible,116.39999999999999,
+hand_trajectory_supervision,not_idle,37.93333333333335,
+hand_trajectory_supervision,sharp,35.46666666666666,
+hand_trajectory_supervision,exposure_ok,12.799999999999997,
+hand_trajectory_supervision,stable,37.69999999999999,
+hand_trajectory_supervision,hands_visible,,116.39999999999999
+hand_trajectory_supervision,not_idle,,36.43333333333335
+hand_trajectory_supervision,sharp,,26.866666666666667
+hand_trajectory_supervision,exposure_ok,,4.6000000000000005
+hand_trajectory_supervision,stable,,25.5
+action_segmentation,not_idle,37.93333333333335,
+action_segmentation,exposure_ok,12.999999999999996,
+action_segmentation,not_idle,,37.93333333333335
+action_segmentation,exposure_ok,,11.799999999999997
