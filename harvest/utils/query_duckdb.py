@@ -1,4 +1,4 @@
-"""query the Parquet outputs with DuckDB (no database file needed)."""
+"""Query the Parquet outputs with DuckDB (no database file needed)."""
 from pathlib import Path
 
 import duckdb
@@ -32,6 +32,27 @@ queries = {
         SELECT "table", "column", producer FROM registry
         WHERE status = 'model_prediction'""",
 }
+
+con.execute(f"CREATE VIEW final AS SELECT * FROM read_parquet('{OUT}/metadata_final.parquet')")
+
+# Spec example: right hand visible > 80%, blur below threshold, stable camera.
+# Per-hand visibility column names depend on your MediaPipe table, so find them.
+cols = [r[0] for r in con.execute("DESCRIBE final").fetchall()]
+right_cols = [c for c in cols if c.startswith("mp_") and "right" in c.lower()
+              and "visible" in c.lower()]
+right = right_cols[0] if right_cols else "mp_hand_visible_fraction"
+print(f"Using '{right}' for right-hand visibility "
+      f"(candidates: {right_cols or 'none; falling back to any-hand'})")
+
+queries["Spec example: right hand >80% visible, not blurry, stable camera"] = f"""
+    SELECT clip_id, task, {right} AS right_visible, cv_blur_median,
+           cv_motion_valid_fraction, final_score
+    FROM final
+    WHERE decision = 'keep'
+      AND {right} > 0.80
+      AND cv_blur_frac_below < 0.10          -- <10% frames under blur threshold
+      AND cv_motion_valid_fraction >= 0.80   -- proxy for stable camera
+    ORDER BY final_score DESC"""
 
 for title, sql in queries.items():
     print(f"\n=== {title} ===")

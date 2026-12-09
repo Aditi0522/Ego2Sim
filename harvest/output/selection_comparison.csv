@@ -1,0 +1,4 @@
+subset,n_clips,n_tasks,task_entropy,mean_cv_blur_median,mean_mp_hand_visible_fraction,mean_cv_motion_valid_fraction,mean_flagged_fraction,mean_pairwise_dist,mean_manual_usability
+random (mean of 500 draws),43.0,24.592,3.1677,5.5089,0.8278,0.9944,0.66,2.8359,4.6179
+quality-filtered (top-k quality),43.0,23.0,3.1164,5.9071,0.8326,0.9936,0.6744,2.8274,4.6047
+quality + diversity (selected),43.0,23.0,3.1164,5.9071,0.8326,0.9936,0.6744,2.8274,4.6047
