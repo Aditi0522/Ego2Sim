@@ -1,0 +1,22 @@
+{
+  "version": "hf-0.1",
+  "profile": "hand_trajectory_supervision",
+  "min_duration_s": 1.0,
+  "min_sampled_frames": 3,
+  "blur_frame_thr": 3.365,
+  "blur_reject_frac": 0.5,
+  "min_hand_visible_fraction": 0.1,
+  "flag_hand_visible_below": 0.3,
+  "flag_brightness_below": 50,
+  "flag_clipped_frac_above": 0.2,
+  "flag_short_clip_s": 2.0,
+  "flag_finger_conf_below": 0.5,
+  "flag_motion_valid_below": 0.8,
+  "blur_threshold_basis": "Approximately the 5th percentile of 3,885 sampled frame-level Laplacian variance measurements. Distribution-based heuristic; not manually validated.",
+  "built_at_utc": "2026-12-09T13:48:24+00:00",
+  "input_metadata": "data_audit/egodex/selection/metadata.parquet",
+  "input_frame_metrics": "data_audit/egodex/audits/frame_visual_metrics_5fps.parquet",
+  "input_video_audit": "data_audit/egodex/audits/video_metadata_audit.parquet",
+  "n_clips": 50,
+  "n_frames": 3885
+}

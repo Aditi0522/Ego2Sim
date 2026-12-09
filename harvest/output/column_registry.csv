@@ -1,0 +1,99 @@
+table,column,status,producer,version,parameters,upstream_status,note
+metadata,clip_id,dataset_metadata,EgoDex dataset manifest,not_applicable,{},,Dataset identity or metadata.
+metadata,task,dataset_metadata,EgoDex dataset manifest,not_applicable,{},,Dataset identity or metadata.
+metadata,video_path,dataset_metadata,EgoDex dataset manifest,not_applicable,{},,Dataset identity or metadata.
+metadata,hdf5_path,dataset_metadata,EgoDex dataset manifest,not_applicable,{},,Dataset identity or metadata.
+metadata,source_dataset,dataset_metadata,EgoDex dataset manifest,not_applicable,{},,Dataset identity or metadata.
+metadata,license,dataset_metadata,EgoDex dataset manifest,not_applicable,{},,Dataset identity or metadata.
+metadata,license_url,dataset_metadata,EgoDex dataset manifest,not_applicable,{},,Dataset identity or metadata.
+metadata,dataset_source_url,dataset_metadata,EgoDex dataset manifest,not_applicable,{},,Dataset identity or metadata.
+metadata,ref_frame_count,measured,h5py HDF5 structural audit,3.16.0,{},,"HDF5 structure, counts or availability."
+metadata,ref_transform_count,measured,h5py HDF5 structural audit,3.16.0,{},,"HDF5 structure, counts or availability."
+metadata,ref_confidence_count,measured,h5py HDF5 structural audit,3.16.0,{},,"HDF5 structure, counts or availability."
+metadata,ref_has_intrinsics,measured,h5py HDF5 structural audit,3.16.0,{},,"HDF5 structure, counts or availability."
+metadata,ref_hand_mean_confidence_left,reference_annotation,EgoDex device-provided tracking confidence,not_applicable,{},,Device tracking confidence. Not independently validated ground-truth accuracy.
+metadata,ref_hand_mean_confidence_right,reference_annotation,EgoDex device-provided tracking confidence,not_applicable,{},,Device tracking confidence. Not independently validated ground-truth accuracy.
+metadata,ref_hand_zero_fraction_left,reference_annotation,EgoDex device-provided tracking confidence,not_applicable,{},,Device tracking confidence. Not independently validated ground-truth accuracy.
+metadata,ref_hand_zero_fraction_right,reference_annotation,EgoDex device-provided tracking confidence,not_applicable,{},,Device tracking confidence. Not independently validated ground-truth accuracy.
+metadata,ref_hand_positive_fraction_left,reference_annotation,EgoDex device-provided tracking confidence,not_applicable,{},,Device tracking confidence. Not independently validated ground-truth accuracy.
+metadata,ref_hand_positive_fraction_right,reference_annotation,EgoDex device-provided tracking confidence,not_applicable,{},,Device tracking confidence. Not independently validated ground-truth accuracy.
+metadata,ref_finger_mean_confidence_left,reference_annotation,EgoDex device-provided tracking confidence,not_applicable,{},,Device tracking confidence. Not independently validated ground-truth accuracy.
+metadata,ref_finger_mean_confidence_right,reference_annotation,EgoDex device-provided tracking confidence,not_applicable,{},,Device tracking confidence. Not independently validated ground-truth accuracy.
+metadata,ref_finger_zero_fraction_left,reference_annotation,EgoDex device-provided tracking confidence,not_applicable,{},,Device tracking confidence. Not independently validated ground-truth accuracy.
+metadata,ref_finger_zero_fraction_right,reference_annotation,EgoDex device-provided tracking confidence,not_applicable,{},,Device tracking confidence. Not independently validated ground-truth accuracy.
+metadata,ref_finger_positive_fraction_left,reference_annotation,EgoDex device-provided tracking confidence,not_applicable,{},,Device tracking confidence. Not independently validated ground-truth accuracy.
+metadata,ref_finger_positive_fraction_right,reference_annotation,EgoDex device-provided tracking confidence,not_applicable,{},,Device tracking confidence. Not independently validated ground-truth accuracy.
+metadata,attr_human_hands,derived,ego2sim label-alignment parser,not_applicable,{},human_annotation,Parsed from collector-provided language metadata.
+metadata,attr_llm_hands,derived,ego2sim label-alignment parser,not_applicable,{},model_prediction,Parsed from LLM-generated language metadata.
+metadata,attr_env_hand,derived,ego2sim label-alignment parser,not_applicable,{},human_annotation,Parsed from collector-provided environment metadata.
+metadata,attr_hand_label_conflict,derived,ego2sim label-alignment check,not_applicable,{},multiple_sources,Heuristic conflict indicator.
+metadata,cv_duration_s,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+metadata,cv_sampled_frames,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+metadata,cv_blur_median,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+metadata,cv_blur_p10,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+metadata,cv_brightness_mean,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+metadata,cv_dark_fraction_mean,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+metadata,cv_bright_fraction_mean,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+metadata,cv_frame_diff_mean,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+metadata,cv_frame_diff_median,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+metadata,cv_frame_diff_p90,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+metadata,cv_motion_median_frac_per_s,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+metadata,cv_motion_p90_frac_per_s,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+metadata,cv_motion_valid_fraction,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+metadata,cv_source,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+metadata,cv_tool,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+metadata,cv_tool_version,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+metadata,cv_metric_code_version,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+metadata,mp_task,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+metadata,mp_sampled_frames,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+metadata,mp_frames_with_hand,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+metadata,mp_hand_visible_fraction,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+metadata,mp_left_hand_frames,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+metadata,mp_right_hand_frames,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+metadata,mp_left_hand_frame_fraction,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+metadata,mp_right_hand_frame_fraction,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+metadata,mp_mean_hand_count,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+metadata,mp_mean_left_handedness_confidence,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+metadata,mp_mean_right_handedness_confidence,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+metadata,mp_source,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+metadata,mp_tool,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+metadata,mp_tool_version,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+metadata,mp_model_version,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+metadata,mp_min_detection_confidence,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+metadata,mp_min_presence_confidence,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+metadata,mp_input_is_mirrored,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+metadata,manual_tags,human_annotation,Manual clip review,not_applicable,"{""annotator"": ""Aditi"", ""review_date"": ""Dec-08"", ""rubric_version"": ""informal_clip_level_review""}",,"Clip-level manual tags, ratings or notes."
+metadata,manual_usability_1to5,human_annotation,Manual clip review,not_applicable,"{""annotator"": ""Aditi"", ""review_date"": ""Dec-08"", ""rubric_version"": ""informal_clip_level_review""}",,"Clip-level manual tags, ratings or notes."
+metadata,manual_notes,human_annotation,Manual clip review,not_applicable,"{""annotator"": ""Aditi"", ""review_date"": ""Dec-08"", ""rubric_version"": ""informal_clip_level_review""}",,"Clip-level manual tags, ratings or notes."
+metadata,manual_worst_timestamp,human_annotation,Manual clip review,not_applicable,"{""annotator"": ""Aditi"", ""review_date"": ""Dec-08"", ""rubric_version"": ""informal_clip_level_review""}",,"Clip-level manual tags, ratings or notes."
+metadata,manual_original_clip_id,human_annotation,Manual clip review,not_applicable,"{""annotator"": ""Aditi"", ""review_date"": ""Dec-08"", ""rubric_version"": ""informal_clip_level_review""}",,"Clip-level manual tags, ratings or notes."
+metadata,missing_metadata_groups,derived,ego2sim metadata assembly pipeline,stage2-provenance-0.1,{},multiple_sources,Records metadata groups unavailable during metadata assembly. Not a ground-truth annotation.
+metadata,is_synthetic,pipeline_metadata,ego2sim pipeline,stage2-provenance-0.1,{},,Processing-run metadata.
+metadata,pipeline_version,pipeline_metadata,ego2sim pipeline,stage2-provenance-0.1,{},,Processing-run metadata.
+metadata,built_at_utc,pipeline_metadata,ego2sim pipeline,stage2-provenance-0.1,{},,Processing-run metadata.
+hard_filter_decisions,clip_id,dataset_metadata,EgoDex dataset manifest,not_applicable,{},,Dataset identity or metadata.
+hard_filter_decisions,task,dataset_metadata,EgoDex dataset manifest,not_applicable,{},,Dataset identity or metadata.
+hard_filter_decisions,decision,derived,ego2sim hard-filter rules,hf-0.1,{},,Rule output; inherits uncertainty from its inputs.
+hard_filter_decisions,primary_reason,derived,ego2sim hard-filter rules,hf-0.1,{},,Rule output; inherits uncertainty from its inputs.
+hard_filter_decisions,reject_reasons,derived,ego2sim hard-filter rules,hf-0.1,{},,Rule output; inherits uncertainty from its inputs.
+hard_filter_decisions,flags,derived,ego2sim hard-filter rules,hf-0.1,{},,Rule output; inherits uncertainty from its inputs.
+hard_filter_decisions,filter_duration_s,derived,ego2sim hard-filter pipeline,hf-0.1,{},,Computed from existing frame-level visual metrics or video metadata measurements.
+hard_filter_decisions,cv_sampled_frames,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+hard_filter_decisions,cv_blur_median,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+hard_filter_decisions,cv_blur_frac_below,derived,ego2sim hard-filter pipeline,hf-0.1,{},,Computed from existing frame-level visual metrics or video metadata measurements.
+hard_filter_decisions,cv_blur_frames_evaluated,derived,ego2sim hard-filter pipeline,hf-0.1,{},,Computed from existing frame-level visual metrics or video metadata measurements.
+hard_filter_decisions,mp_hand_visible_fraction,model_prediction,MediaPipe Hands,1.3.0,"{""input_is_mirrored"": false, ""min_detection_confidence"": 0.5, ""min_presence_confidence"": 0.5, ""model"": ""hand_landmarker_full"", ""sampling_fps"": 5}",,Model output; detection miss does not prove hand absence.
+hard_filter_decisions,cv_brightness_mean,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+hard_filter_decisions,cv_dark_fraction_mean,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+hard_filter_decisions,cv_bright_fraction_mean,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+hard_filter_decisions,cv_motion_valid_fraction,measured,OpenCV,5.1.0,"{""sampling_fps"": 5, ""work_width"": 960}",,"Pixel-derived measurement, not a semantic label."
+hard_filter_decisions,probe_decode_success,measured,ffprobe / ffmpeg,ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers,{},,Video metadata or decode validation.
+hard_filter_decisions,probe_metadata_ok,measured,ffprobe / ffmpeg,ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers,{},,Video metadata or decode validation.
+hard_filter_decisions,manual_usability_1to5,human_annotation,Manual clip review,not_applicable,"{""annotator"": ""Aditi"", ""review_date"": ""Dec-08"", ""rubric_version"": ""informal_clip_level_review""}",,"Clip-level manual tags, ratings or notes."
+hard_filter_decisions,manual_tags,human_annotation,Manual clip review,not_applicable,"{""annotator"": ""Aditi"", ""review_date"": ""Dec-08"", ""rubric_version"": ""informal_clip_level_review""}",,"Clip-level manual tags, ratings or notes."
+hard_filter_decisions,reject_depends_on_model,derived,ego2sim hard-filter rules,hf-0.1,{},,Rule output; inherits uncertainty from its inputs.
+hard_filter_decisions,filter_version,derived,ego2sim hard-filter rules,hf-0.1,{},,Rule output; inherits uncertainty from its inputs.
+hard_filter_decisions,profile,derived,ego2sim hard-filter rules,hf-0.1,{},,Rule output; inherits uncertainty from its inputs.
+hard_filter_decisions,is_synthetic,pipeline_metadata,ego2sim pipeline,stage2-provenance-0.1,{},,Processing-run metadata.
+hard_filter_decisions,pipeline_version,pipeline_metadata,ego2sim pipeline,stage2-provenance-0.1,{},,Processing-run metadata.
+hard_filter_decisions,built_at_utc,pipeline_metadata,ego2sim pipeline,stage2-provenance-0.1,{},,Processing-run metadata.

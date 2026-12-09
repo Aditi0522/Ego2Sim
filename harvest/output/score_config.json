@@ -1,0 +1,18 @@
+{
+  "version": "score-0.1",
+  "note": "Weights are tunable heuristics for the hand_trajectory_supervision profile, not universal values.",
+  "weights": {
+    "quality": 0.3,
+    "interaction": 0.3,
+    "novelty": 0.15,
+    "annotation_suitability": 0.25
+  },
+  "per_task_quota": 3,
+  "global_budget": null,
+  "ideal_brightness": 128.0,
+  "optional_interaction_cols": {
+    "cv_motion_magnitude_mean": 1,
+    "cv_idle_fraction": -1
+  },
+  "built_at_utc": "2026-12-09T15:34:37+00:00"
+}

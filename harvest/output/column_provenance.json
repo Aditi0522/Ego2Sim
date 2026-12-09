@@ -1,0 +1,982 @@
+[
+  {
+    "table":"metadata",
+    "column":"clip_id",
+    "status":"dataset_metadata",
+    "producer":"EgoDex dataset manifest",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Dataset identity or metadata."
+  },
+  {
+    "table":"metadata",
+    "column":"task",
+    "status":"dataset_metadata",
+    "producer":"EgoDex dataset manifest",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Dataset identity or metadata."
+  },
+  {
+    "table":"metadata",
+    "column":"video_path",
+    "status":"dataset_metadata",
+    "producer":"EgoDex dataset manifest",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Dataset identity or metadata."
+  },
+  {
+    "table":"metadata",
+    "column":"hdf5_path",
+    "status":"dataset_metadata",
+    "producer":"EgoDex dataset manifest",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Dataset identity or metadata."
+  },
+  {
+    "table":"metadata",
+    "column":"source_dataset",
+    "status":"dataset_metadata",
+    "producer":"EgoDex dataset manifest",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Dataset identity or metadata."
+  },
+  {
+    "table":"metadata",
+    "column":"license",
+    "status":"dataset_metadata",
+    "producer":"EgoDex dataset manifest",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Dataset identity or metadata."
+  },
+  {
+    "table":"metadata",
+    "column":"license_url",
+    "status":"dataset_metadata",
+    "producer":"EgoDex dataset manifest",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Dataset identity or metadata."
+  },
+  {
+    "table":"metadata",
+    "column":"dataset_source_url",
+    "status":"dataset_metadata",
+    "producer":"EgoDex dataset manifest",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Dataset identity or metadata."
+  },
+  {
+    "table":"metadata",
+    "column":"ref_frame_count",
+    "status":"measured",
+    "producer":"h5py HDF5 structural audit",
+    "version":"3.16.0",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"HDF5 structure, counts or availability."
+  },
+  {
+    "table":"metadata",
+    "column":"ref_transform_count",
+    "status":"measured",
+    "producer":"h5py HDF5 structural audit",
+    "version":"3.16.0",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"HDF5 structure, counts or availability."
+  },
+  {
+    "table":"metadata",
+    "column":"ref_confidence_count",
+    "status":"measured",
+    "producer":"h5py HDF5 structural audit",
+    "version":"3.16.0",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"HDF5 structure, counts or availability."
+  },
+  {
+    "table":"metadata",
+    "column":"ref_has_intrinsics",
+    "status":"measured",
+    "producer":"h5py HDF5 structural audit",
+    "version":"3.16.0",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"HDF5 structure, counts or availability."
+  },
+  {
+    "table":"metadata",
+    "column":"ref_hand_mean_confidence_left",
+    "status":"reference_annotation",
+    "producer":"EgoDex device-provided tracking confidence",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Device tracking confidence. Not independently validated ground-truth accuracy."
+  },
+  {
+    "table":"metadata",
+    "column":"ref_hand_mean_confidence_right",
+    "status":"reference_annotation",
+    "producer":"EgoDex device-provided tracking confidence",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Device tracking confidence. Not independently validated ground-truth accuracy."
+  },
+  {
+    "table":"metadata",
+    "column":"ref_hand_zero_fraction_left",
+    "status":"reference_annotation",
+    "producer":"EgoDex device-provided tracking confidence",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Device tracking confidence. Not independently validated ground-truth accuracy."
+  },
+  {
+    "table":"metadata",
+    "column":"ref_hand_zero_fraction_right",
+    "status":"reference_annotation",
+    "producer":"EgoDex device-provided tracking confidence",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Device tracking confidence. Not independently validated ground-truth accuracy."
+  },
+  {
+    "table":"metadata",
+    "column":"ref_hand_positive_fraction_left",
+    "status":"reference_annotation",
+    "producer":"EgoDex device-provided tracking confidence",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Device tracking confidence. Not independently validated ground-truth accuracy."
+  },
+  {
+    "table":"metadata",
+    "column":"ref_hand_positive_fraction_right",
+    "status":"reference_annotation",
+    "producer":"EgoDex device-provided tracking confidence",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Device tracking confidence. Not independently validated ground-truth accuracy."
+  },
+  {
+    "table":"metadata",
+    "column":"ref_finger_mean_confidence_left",
+    "status":"reference_annotation",
+    "producer":"EgoDex device-provided tracking confidence",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Device tracking confidence. Not independently validated ground-truth accuracy."
+  },
+  {
+    "table":"metadata",
+    "column":"ref_finger_mean_confidence_right",
+    "status":"reference_annotation",
+    "producer":"EgoDex device-provided tracking confidence",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Device tracking confidence. Not independently validated ground-truth accuracy."
+  },
+  {
+    "table":"metadata",
+    "column":"ref_finger_zero_fraction_left",
+    "status":"reference_annotation",
+    "producer":"EgoDex device-provided tracking confidence",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Device tracking confidence. Not independently validated ground-truth accuracy."
+  },
+  {
+    "table":"metadata",
+    "column":"ref_finger_zero_fraction_right",
+    "status":"reference_annotation",
+    "producer":"EgoDex device-provided tracking confidence",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Device tracking confidence. Not independently validated ground-truth accuracy."
+  },
+  {
+    "table":"metadata",
+    "column":"ref_finger_positive_fraction_left",
+    "status":"reference_annotation",
+    "producer":"EgoDex device-provided tracking confidence",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Device tracking confidence. Not independently validated ground-truth accuracy."
+  },
+  {
+    "table":"metadata",
+    "column":"ref_finger_positive_fraction_right",
+    "status":"reference_annotation",
+    "producer":"EgoDex device-provided tracking confidence",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Device tracking confidence. Not independently validated ground-truth accuracy."
+  },
+  {
+    "table":"metadata",
+    "column":"attr_human_hands",
+    "status":"derived",
+    "producer":"ego2sim label-alignment parser",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":"human_annotation",
+    "note":"Parsed from collector-provided language metadata."
+  },
+  {
+    "table":"metadata",
+    "column":"attr_llm_hands",
+    "status":"derived",
+    "producer":"ego2sim label-alignment parser",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":"model_prediction",
+    "note":"Parsed from LLM-generated language metadata."
+  },
+  {
+    "table":"metadata",
+    "column":"attr_env_hand",
+    "status":"derived",
+    "producer":"ego2sim label-alignment parser",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":"human_annotation",
+    "note":"Parsed from collector-provided environment metadata."
+  },
+  {
+    "table":"metadata",
+    "column":"attr_hand_label_conflict",
+    "status":"derived",
+    "producer":"ego2sim label-alignment check",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":"multiple_sources",
+    "note":"Heuristic conflict indicator."
+  },
+  {
+    "table":"metadata",
+    "column":"cv_duration_s",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"metadata",
+    "column":"cv_sampled_frames",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"metadata",
+    "column":"cv_blur_median",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"metadata",
+    "column":"cv_blur_p10",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"metadata",
+    "column":"cv_brightness_mean",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"metadata",
+    "column":"cv_dark_fraction_mean",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"metadata",
+    "column":"cv_bright_fraction_mean",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"metadata",
+    "column":"cv_frame_diff_mean",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"metadata",
+    "column":"cv_frame_diff_median",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"metadata",
+    "column":"cv_frame_diff_p90",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"metadata",
+    "column":"cv_motion_median_frac_per_s",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"metadata",
+    "column":"cv_motion_p90_frac_per_s",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"metadata",
+    "column":"cv_motion_valid_fraction",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"metadata",
+    "column":"cv_source",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"metadata",
+    "column":"cv_tool",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"metadata",
+    "column":"cv_tool_version",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"metadata",
+    "column":"cv_metric_code_version",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"metadata",
+    "column":"mp_task",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"metadata",
+    "column":"mp_sampled_frames",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"metadata",
+    "column":"mp_frames_with_hand",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"metadata",
+    "column":"mp_hand_visible_fraction",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"metadata",
+    "column":"mp_left_hand_frames",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"metadata",
+    "column":"mp_right_hand_frames",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"metadata",
+    "column":"mp_left_hand_frame_fraction",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"metadata",
+    "column":"mp_right_hand_frame_fraction",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"metadata",
+    "column":"mp_mean_hand_count",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"metadata",
+    "column":"mp_mean_left_handedness_confidence",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"metadata",
+    "column":"mp_mean_right_handedness_confidence",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"metadata",
+    "column":"mp_source",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"metadata",
+    "column":"mp_tool",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"metadata",
+    "column":"mp_tool_version",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"metadata",
+    "column":"mp_model_version",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"metadata",
+    "column":"mp_min_detection_confidence",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"metadata",
+    "column":"mp_min_presence_confidence",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"metadata",
+    "column":"mp_input_is_mirrored",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"metadata",
+    "column":"manual_tags",
+    "status":"human_annotation",
+    "producer":"Manual clip review",
+    "version":"not_applicable",
+    "parameters":"{\"annotator\": \"Aditi\", \"review_date\": \"Dec-08\", \"rubric_version\": \"informal_clip_level_review\"}",
+    "upstream_status":null,
+    "note":"Clip-level manual tags, ratings or notes."
+  },
+  {
+    "table":"metadata",
+    "column":"manual_usability_1to5",
+    "status":"human_annotation",
+    "producer":"Manual clip review",
+    "version":"not_applicable",
+    "parameters":"{\"annotator\": \"Aditi\", \"review_date\": \"Dec-08\", \"rubric_version\": \"informal_clip_level_review\"}",
+    "upstream_status":null,
+    "note":"Clip-level manual tags, ratings or notes."
+  },
+  {
+    "table":"metadata",
+    "column":"manual_notes",
+    "status":"human_annotation",
+    "producer":"Manual clip review",
+    "version":"not_applicable",
+    "parameters":"{\"annotator\": \"Aditi\", \"review_date\": \"Dec-08\", \"rubric_version\": \"informal_clip_level_review\"}",
+    "upstream_status":null,
+    "note":"Clip-level manual tags, ratings or notes."
+  },
+  {
+    "table":"metadata",
+    "column":"manual_worst_timestamp",
+    "status":"human_annotation",
+    "producer":"Manual clip review",
+    "version":"not_applicable",
+    "parameters":"{\"annotator\": \"Aditi\", \"review_date\": \"Dec-08\", \"rubric_version\": \"informal_clip_level_review\"}",
+    "upstream_status":null,
+    "note":"Clip-level manual tags, ratings or notes."
+  },
+  {
+    "table":"metadata",
+    "column":"manual_original_clip_id",
+    "status":"human_annotation",
+    "producer":"Manual clip review",
+    "version":"not_applicable",
+    "parameters":"{\"annotator\": \"Aditi\", \"review_date\": \"Dec-08\", \"rubric_version\": \"informal_clip_level_review\"}",
+    "upstream_status":null,
+    "note":"Clip-level manual tags, ratings or notes."
+  },
+  {
+    "table":"metadata",
+    "column":"missing_metadata_groups",
+    "status":"derived",
+    "producer":"ego2sim metadata assembly pipeline",
+    "version":"stage2-provenance-0.1",
+    "parameters":"{}",
+    "upstream_status":"multiple_sources",
+    "note":"Records metadata groups unavailable during metadata assembly. Not a ground-truth annotation."
+  },
+  {
+    "table":"metadata",
+    "column":"is_synthetic",
+    "status":"pipeline_metadata",
+    "producer":"ego2sim pipeline",
+    "version":"stage2-provenance-0.1",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Processing-run metadata."
+  },
+  {
+    "table":"metadata",
+    "column":"pipeline_version",
+    "status":"pipeline_metadata",
+    "producer":"ego2sim pipeline",
+    "version":"stage2-provenance-0.1",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Processing-run metadata."
+  },
+  {
+    "table":"metadata",
+    "column":"built_at_utc",
+    "status":"pipeline_metadata",
+    "producer":"ego2sim pipeline",
+    "version":"stage2-provenance-0.1",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Processing-run metadata."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"clip_id",
+    "status":"dataset_metadata",
+    "producer":"EgoDex dataset manifest",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Dataset identity or metadata."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"task",
+    "status":"dataset_metadata",
+    "producer":"EgoDex dataset manifest",
+    "version":"not_applicable",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Dataset identity or metadata."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"decision",
+    "status":"derived",
+    "producer":"ego2sim hard-filter rules",
+    "version":"hf-0.1",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Rule output; inherits uncertainty from its inputs."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"primary_reason",
+    "status":"derived",
+    "producer":"ego2sim hard-filter rules",
+    "version":"hf-0.1",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Rule output; inherits uncertainty from its inputs."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"reject_reasons",
+    "status":"derived",
+    "producer":"ego2sim hard-filter rules",
+    "version":"hf-0.1",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Rule output; inherits uncertainty from its inputs."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"flags",
+    "status":"derived",
+    "producer":"ego2sim hard-filter rules",
+    "version":"hf-0.1",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Rule output; inherits uncertainty from its inputs."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"filter_duration_s",
+    "status":"derived",
+    "producer":"ego2sim hard-filter pipeline",
+    "version":"hf-0.1",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Computed from existing frame-level visual metrics or video metadata measurements."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"cv_sampled_frames",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"cv_blur_median",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"cv_blur_frac_below",
+    "status":"derived",
+    "producer":"ego2sim hard-filter pipeline",
+    "version":"hf-0.1",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Computed from existing frame-level visual metrics or video metadata measurements."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"cv_blur_frames_evaluated",
+    "status":"derived",
+    "producer":"ego2sim hard-filter pipeline",
+    "version":"hf-0.1",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Computed from existing frame-level visual metrics or video metadata measurements."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"mp_hand_visible_fraction",
+    "status":"model_prediction",
+    "producer":"MediaPipe Hands",
+    "version":"1.3.0",
+    "parameters":"{\"input_is_mirrored\": false, \"min_detection_confidence\": 0.5, \"min_presence_confidence\": 0.5, \"model\": \"hand_landmarker_full\", \"sampling_fps\": 5}",
+    "upstream_status":null,
+    "note":"Model output; detection miss does not prove hand absence."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"cv_brightness_mean",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"cv_dark_fraction_mean",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"cv_bright_fraction_mean",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"cv_motion_valid_fraction",
+    "status":"measured",
+    "producer":"OpenCV",
+    "version":"5.1.0",
+    "parameters":"{\"sampling_fps\": 5, \"work_width\": 960}",
+    "upstream_status":null,
+    "note":"Pixel-derived measurement, not a semantic label."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"probe_decode_success",
+    "status":"measured",
+    "producer":"ffprobe \/ ffmpeg",
+    "version":"ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Video metadata or decode validation."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"probe_metadata_ok",
+    "status":"measured",
+    "producer":"ffprobe \/ ffmpeg",
+    "version":"ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Video metadata or decode validation."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"manual_usability_1to5",
+    "status":"human_annotation",
+    "producer":"Manual clip review",
+    "version":"not_applicable",
+    "parameters":"{\"annotator\": \"Aditi\", \"review_date\": \"Dec-08\", \"rubric_version\": \"informal_clip_level_review\"}",
+    "upstream_status":null,
+    "note":"Clip-level manual tags, ratings or notes."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"manual_tags",
+    "status":"human_annotation",
+    "producer":"Manual clip review",
+    "version":"not_applicable",
+    "parameters":"{\"annotator\": \"Aditi\", \"review_date\": \"Dec-08\", \"rubric_version\": \"informal_clip_level_review\"}",
+    "upstream_status":null,
+    "note":"Clip-level manual tags, ratings or notes."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"reject_depends_on_model",
+    "status":"derived",
+    "producer":"ego2sim hard-filter rules",
+    "version":"hf-0.1",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Rule output; inherits uncertainty from its inputs."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"filter_version",
+    "status":"derived",
+    "producer":"ego2sim hard-filter rules",
+    "version":"hf-0.1",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Rule output; inherits uncertainty from its inputs."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"profile",
+    "status":"derived",
+    "producer":"ego2sim hard-filter rules",
+    "version":"hf-0.1",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Rule output; inherits uncertainty from its inputs."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"is_synthetic",
+    "status":"pipeline_metadata",
+    "producer":"ego2sim pipeline",
+    "version":"stage2-provenance-0.1",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Processing-run metadata."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"pipeline_version",
+    "status":"pipeline_metadata",
+    "producer":"ego2sim pipeline",
+    "version":"stage2-provenance-0.1",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Processing-run metadata."
+  },
+  {
+    "table":"hard_filter_decisions",
+    "column":"built_at_utc",
+    "status":"pipeline_metadata",
+    "producer":"ego2sim pipeline",
+    "version":"stage2-provenance-0.1",
+    "parameters":"{}",
+    "upstream_status":null,
+    "note":"Processing-run metadata."
+  }
+]
