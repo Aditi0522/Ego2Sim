@@ -35,3 +35,4 @@ benchmark/outputs/hamer/
 *.tmp
 .DS_Store
 
+harvest/output/reference/reprojection/
