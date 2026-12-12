@@ -15,10 +15,10 @@ data_audit/egodex/dataset/
 *.hdf5
 *.h5
 
-benchmark/outputs/frames/
-benchmark/outputs/**/*.jpg
-benchmark/outputs/**/*.jpeg
-benchmark/outputs/**/*.png
+benchmark/output/frames/
+benchmark/output/**/*.jpg
+benchmark/output/**/*.jpeg
+benchmark/output/**/*.png
 
 *.pt
 *.pth
