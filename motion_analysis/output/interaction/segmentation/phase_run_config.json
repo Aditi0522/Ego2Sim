@@ -1,0 +1,32 @@
+{
+  "inputs": "motion_analysis/output/interaction/interaction_signals.parquet",
+  "parameters": {
+    "CONFIDENCE_THRESHOLD": 0.3,
+    "MIN_VALID_FINGERS": 2,
+    "MIN_REF_OBS": 10,
+    "APERTURE_SMOOTH_WINDOW": 5,
+    "APERTURE_LOW_QUANTILE": 0.3,
+    "APERTURE_HIGH_QUANTILE": 0.7,
+    "SPEED_LOW_QUANTILE": 0.35,
+    "SPEED_HIGH_QUANTILE": 0.65,
+    "MIN_APERTURE_SEPARATION": 0.15,
+    "SLOW_SPEED_CEILING": 0.05,
+    "MOVING_SPEED_FLOOR": 0.1,
+    "MIN_APERTURE_OBSERVATIONS": 30,
+    "MIN_SPEED_OBSERVATIONS": 30,
+    "MIN_SUSTAINED_FRAMES": 5,
+    "MAX_STATE_HOLD_FRAMES": 30,
+    "MAX_EVIDENCE_GAP_FRAMES": 15,
+    "MAX_BRIDGE_GAP_FRAMES": 5,
+    "APPROACH_MAX_S": 3.0
+  },
+  "limitations": [
+    "Outputs are phase CANDIDATES, not ground-truth phases.",
+    "Proximity is not proof of contact. No object positions are used, so neither proximity nor contact is measured here.",
+    "Wrist motion while the hand is closed is not proof that an object is being carried.",
+    "Aperture is thumb-to-fingertip distance from ARKit hand tracking; fingertip confidence is low for middle/ring/little fingers, so coverage varies by clip and hand.",
+    "Thresholds are exploratory per-clip/hand quantiles with absolute guards, not calibrated.",
+    "Wrist speed is in ARKit world coordinates.",
+    "Evidence flags use look-ahead within a sequence (offline analysis only, not causal)."
+  ]
+}

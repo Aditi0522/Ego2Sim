@@ -1,0 +1,7 @@
+phase,frames,clip_hand_sequences,frame_share
+unknown,35750,100,0.7705737810923826
+motion_unclassified,6834,73,0.14730353062896065
+grasp_candidate,1722,41,0.03711686856058973
+release_candidate,850,26,0.018321334655343365
+approach_candidate,698,25,0.015045048928740786
+transfer_candidate,540,22,0.011639436133982843
