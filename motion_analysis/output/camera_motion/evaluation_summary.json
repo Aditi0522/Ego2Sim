@@ -1,0 +1,52 @@
+{
+  "reference": "ARKit camera-pose reference (not independent ground truth)",
+  "frames": 342,
+  "tracked_frames": 256,
+  "tracking_rate": 0.7485380116959064,
+  "lost_frames": 86,
+  "segments": [
+    {
+      "segment": 0,
+      "frames": 103,
+      "calib_frames": 30,
+      "scale": 0.010288207719061835,
+      "heldout_ate_rmse_m": 0.024262672232978077,
+      "heldout_rot_err_median_deg": 3.5457319241845977,
+      "rpe_trans_rmse_m": 0.013832963278135392,
+      "rpe_rot_median_deg": 0.8297217793151831,
+      "calib_ref_extent_m": 0.02725631697103381
+    },
+    {
+      "segment": 3,
+      "frames": 51,
+      "calib_frames": 30,
+      "scale": -0.005537626793492022,
+      "heldout_ate_rmse_m": 0.03015428162493836,
+      "heldout_rot_err_median_deg": 6.295481775925133,
+      "rpe_trans_rmse_m": null,
+      "rpe_rot_median_deg": null,
+      "calib_ref_extent_m": 0.03630554676055908
+    },
+    {
+      "segment": 4,
+      "frames": 52,
+      "calib_frames": 30,
+      "scale": 0.02184774820566621,
+      "heldout_ate_rmse_m": 0.010130149956984746,
+      "heldout_rot_err_median_deg": 1.003419159986081,
+      "rpe_trans_rmse_m": null,
+      "rpe_rot_median_deg": null,
+      "calib_ref_extent_m": 0.0706462156958878
+    }
+  ],
+  "wrist_heldout_diff_m": {
+    "leftHand": {
+      "median": 0.011079885188964836,
+      "max": 0.0443096096477933
+    },
+    "rightHand": {
+      "median": 0.021070884078351042,
+      "max": 0.05973331378310509
+    }
+  }
+}
