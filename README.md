@@ -14,8 +14,6 @@ The project is organized as a sequence of phases:
 6. **Stage 5 — Bimanual simulation:** provide a policy-agnostic ALOHA TransferCube harness and a privileged scripted oracle baseline.
 7. **Stage 6 — Reporting and packaging:** consolidate reproducibility instructions, results, limitations, and a technical handoff.
 
-> **Status and scope.** Stages 1 and 2 have documented outputs. Stage 3 has hand-model inference/evaluation work, but the available HaMeR run evidence includes a partial sharded run; do not describe a complete comparative benchmark unless the final merged outputs and metric reports are verified. Stage 4A and 4B have implemented analysis components, with important reference/scale/contact caveats. Stage 5 has a scripted oracle that passed five seeded end-to-end episodes and a deterministic replay test. A larger statistical evaluation and learned-policy comparison remain separate work. Stage 6 is the documentation and packaging activity represented by this file set.
-
 ## Research question and pipeline
 
 The project asks how reliably egocentric manipulation footage can support downstream hand-motion analysis, and how a simulation benchmark can expose the gap between human-hand observations and bimanual robot control.
