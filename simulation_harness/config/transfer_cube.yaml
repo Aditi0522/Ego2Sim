@@ -1,0 +1,65 @@
+
+task:
+  name: transfer_cube
+  environment_id: gym_aloha/AlohaTransferCube-v0
+  horizon: 300
+
+  description: >
+    The right arm picks up the cube, lifts it, transfers it
+    to the left arm, and the left arm holds it successfully.
+
+success:
+  source: gym_aloha
+  reward_threshold: 4
+  condition: left_gripper_contacts_cube_and_cube_is_not_touching_table
+  requires_right_gripper_release: false
+
+phases:
+  - name: reach
+    description: Right gripper approaches the cube.
+    evidence: right_gripper_cube_distance
+    type: continuous_diagnostic
+
+  - name: grasp
+    description: Right gripper makes contact with the cube.
+    evidence: right_gripper_cube_contact
+    type: contact_diagnostic
+
+  - name: lift
+    description: Cube is no longer touching the table while right gripper contacts it.
+    evidence:
+      - right_gripper_cube_contact
+      - cube_table_contact
+    type: contact_diagnostic
+
+  - name: transfer
+    description: Left gripper makes contact with the cube.
+    evidence: left_gripper_cube_contact
+    type: contact_diagnostic
+
+  - name: release
+    description: Right gripper releases the cube while left gripper remains in contact.
+    evidence:
+      - right_gripper_cube_contact
+      - left_gripper_cube_contact
+    type: contact_diagnostic
+    required_for_success: false
+
+evaluation:
+  seed_start: 1000
+  seed_count: 100
+
+  save_success_videos: false
+  save_failure_videos: true
+
+policies:
+  scripted_oracle:
+    enabled: true
+
+  act:
+    enabled: false
+    checkpoint: lerobot/act_aloha_sim_transfer_cube_human
+
+perturbations:
+  enabled: false
+
