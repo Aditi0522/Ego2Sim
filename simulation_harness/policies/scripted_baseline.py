@@ -1,4 +1,3 @@
-
 """Privileged MuJoCo oracle for ALOHA TransferCube.
 
 This baseline uses simulator state for control. It is not a vision-only
@@ -47,10 +46,18 @@ class ScriptedBaselinePolicy(Policy):
         "vx300s_right/10_right_gripper_finger",
     )
 
+    NON_FINGER_GRIPPER_GEOMS = (
+        "vx300s_right/6_wrist",
+        "vx300s_right/7_gripper",
+        "vx300s_right/9_gripper_bar",
+    )
+
+    CARTESIAN_MAX_STEP = 0.004
+
     def __init__(
         self,
         adapter,
-        waypoint_height: float = 0.12,
+        waypoint_height: float = 0.14,
         position_tolerance: float = 0.008,
         damping: float = 0.01,
         max_joint_step: float = 0.04,
@@ -58,7 +65,13 @@ class ScriptedBaselinePolicy(Policy):
         cube_rest_height: float = 0.02,
         track_cube: bool = False,
         halt_on_unintended_contact: bool = True,
-        orientation_weight: float = 0.10,
+        orientation_weight: float = 0.3,
+        pitch_deg: float = 60.0,
+        hover_height: float = 0.14,
+        grasp_dz: float = 0.038,
+        orientation_tolerance: float = 0.05,
+        close_steps: int = 25,
+        lift_height: float = 0.12,
     ):
         self.adapter = adapter
         self.physics = adapter.physics
@@ -79,16 +92,35 @@ class ScriptedBaselinePolicy(Policy):
             orientation_weight=orientation_weight,
         )
 
-        self.waypoint_height = waypoint_height
-        self.position_tolerance = position_tolerance
-        self.control_repeat = control_repeat
-        self.orientation_weight = orientation_weight
+        self.waypoint_height = float(hover_height)
+        self.position_tolerance = float(position_tolerance)
+        self.control_repeat = int(control_repeat)
+        self.orientation_weight = float(orientation_weight)
 
-        self.cube_rest_height = cube_rest_height
-        self.track_cube = track_cube
-        self.halt_on_unintended_contact = halt_on_unintended_contact
+        self.pitch_deg = float(pitch_deg)
+        self.grasp_dz = float(grasp_dz)
+        self.orientation_tolerance = float(orientation_tolerance)
+        self.close_steps = int(close_steps)
+        self.lift_height = float(lift_height)
+
+        if self.close_steps <= 0:
+            raise ValueError("close_steps must be positive.")
+        if self.waypoint_height <= 0.0:
+            raise ValueError("hover_height must be positive.")
+        if self.lift_height <= 0.0:
+            raise ValueError("lift_height must be positive.")
+        if self.grasp_dz < 0.0:
+            raise ValueError("grasp_dz cannot be negative.")
+
+        self.cube_rest_height = float(cube_rest_height)
+        self.track_cube = bool(track_cube)
+        self.halt_on_unintended_contact = bool(
+            halt_on_unintended_contact
+        )
 
         self.phase = ControllerPhase.APPROACH
+        self.phase_steps = 0
+
         self.joint_targets = {}
         self.gripper_commands = {"left": 1.0, "right": 1.0}
         self.waypoints = {}
@@ -99,6 +131,53 @@ class ScriptedBaselinePolicy(Policy):
 
         self.grasp_trigger = None
         self.collision = None
+
+    @staticmethod
+    def _pitched_rotation(pitch_deg: float) -> np.ndarray:
+        """Build the right-gripper target orientation from the measured reset frame."""
+        phi = np.radians(pitch_deg)
+
+        x_axis = np.array(
+            [-np.cos(phi), 0.0, -np.sin(phi)],
+            dtype=float,
+        )
+        y_axis = np.array([0.0, -1.0, 0.0], dtype=float)
+        z_axis = np.cross(x_axis, y_axis)
+
+        rotation = np.column_stack([x_axis, y_axis, z_axis])
+
+        if not np.allclose(
+            rotation.T @ rotation,
+            np.eye(3),
+            atol=1e-8,
+        ):
+            raise RuntimeError("Pitched gripper rotation is not orthonormal.")
+
+        if np.linalg.det(rotation) < 0.999999:
+            raise RuntimeError("Pitched gripper rotation is not right-handed.")
+
+        return rotation
+
+    @staticmethod
+    def _rate_limit(
+        goal: np.ndarray,
+        current: np.ndarray,
+        max_step: float,
+    ) -> np.ndarray:
+        """Limit Cartesian target displacement per control step."""
+        delta = np.asarray(goal, dtype=float) - np.asarray(
+            current,
+            dtype=float,
+        )
+        distance = float(np.linalg.norm(delta))
+
+        if distance <= max_step:
+            return np.asarray(goal, dtype=float)
+
+        return (
+            np.asarray(current, dtype=float)
+            + delta * (max_step / distance)
+        )
 
     def _measure_finger_center_offset(self) -> np.ndarray:
         """Measure the finger-geometry midpoint in the gripper-link frame."""
@@ -143,12 +222,10 @@ class ScriptedBaselinePolicy(Policy):
 
         finger_midpoint_world = finger_positions.mean(axis=0)
 
-        offset_local = (
+        return (
             gripper_rotation.T
             @ (finger_midpoint_world - gripper_position)
         )
-
-        return offset_local
 
     def _gripper_target_for_finger_center(
         self,
@@ -169,13 +246,154 @@ class ScriptedBaselinePolicy(Policy):
             @ self.finger_center_offset_local
         )
 
-        return np.asarray(
-            finger_center_target,
+        return (
+            np.asarray(finger_center_target, dtype=float)
+            - world_offset
+        )
+
+    def finger_target(
+        self,
+        phase: ControllerPhase,
+        cube_ref: np.ndarray,
+    ) -> np.ndarray:
+        """Return the finger-midpoint target for the requested phase."""
+        if phase == ControllerPhase.APPROACH:
+            height = self.waypoint_height
+        elif phase in (
+            ControllerPhase.DESCEND,
+            ControllerPhase.GRASP,
+        ):
+            height = self.grasp_dz
+        else:
+            raise ValueError(
+                f"No finger target is defined for phase {phase.name}."
+            )
+
+        return (
+            np.asarray(cube_ref, dtype=float)
+            + np.array([0.0, 0.0, height], dtype=float)
+        )
+
+    def _cube_reference(
+        self,
+        cube_position: np.ndarray,
+    ) -> np.ndarray:
+        """Return the fixed or live cube reference used by the controller."""
+        if self.track_cube:
+            return np.array(
+                [
+                    cube_position[0],
+                    cube_position[1],
+                    max(
+                        float(cube_position[2]),
+                        self.cube_rest_height,
+                    ),
+                ],
+                dtype=float,
+            )
+
+        return self.cube_anchor.copy()
+
+    @classmethod
+    def _unintended_cube_contacts(cls, contacts) -> list[str]:
+        """Right-arm geoms, including fingers, currently touching the cube."""
+        found = []
+
+        for pair in contacts or []:
+            if len(pair) != 2 or cls.CUBE_GEOM not in pair:
+                continue
+
+            for name in pair:
+                name = str(name)
+                if (
+                    name != cls.CUBE_GEOM
+                    and name.startswith(cls.RIGHT_ARM_PREFIX)
+                ):
+                    found.append(name)
+
+        return sorted(set(found))
+
+    @classmethod
+    def _unintended_table_contacts(cls, contacts) -> list[str]:
+        """Detect non-finger right-arm geoms contacting the table."""
+        found = []
+
+        for pair in contacts or []:
+            if len(pair) != 2 or "table" not in pair:
+                continue
+
+            for name in pair:
+                name = str(name)
+                if (
+                    name.startswith(cls.RIGHT_ARM_PREFIX)
+                    and name not in cls.FINGER_GEOMS
+                ):
+                    found.append(name)
+
+        return sorted(set(found))
+
+    def _record_collision(
+        self,
+        diagnostics: dict,
+        cube_position: np.ndarray,
+        current_position: np.ndarray,
+        diagnostic_cube_ref: np.ndarray,
+        offending_geoms: list[str],
+    ) -> None:
+        actual_rotation = self.right_kinematics.forward_rotation()
+        actual_joints = self.right_kinematics.joint_positions()
+
+        desired_finger_center = self.finger_target(
+            self.phase,
+            diagnostic_cube_ref,
+        )
+
+        desired_gripper_position = (
+            self._gripper_target_for_finger_center(
+                desired_finger_center
+            )
+        )
+
+        actual_finger_center = (
+            current_position
+            + actual_rotation @ self.finger_center_offset_local
+        )
+
+        position_error = (
+            desired_gripper_position - current_position
+        )
+
+        orientation_error = rotation_matrix_error(
+            self.right_target_rotation,
+            actual_rotation,
+        )
+
+        self.collision = {
+            "phase": self.phase.name,
+            "geoms": sorted(set(offending_geoms)),
+            "cube_position": cube_position.copy(),
+            "right_gripper_position": current_position.copy(),
+            "right_gripper_rotation": actual_rotation.copy(),
+            "actual_joints": actual_joints.copy(),
+            "commanded_joints": self.joint_targets["right"].copy(),
+            "desired_gripper_position": desired_gripper_position.copy(),
+            "desired_finger_center": desired_finger_center.copy(),
+            "actual_finger_center": actual_finger_center.copy(),
+            "position_error": position_error.copy(),
+            "orientation_error_rad": orientation_error.copy(),
+            "orientation_error_norm_rad": float(
+                np.linalg.norm(orientation_error)
+            ),
+        }
+
+        self.joint_targets["right"] = np.array(
+            actual_joints,
             dtype=float,
-        ) - world_offset
+        )
 
     def reset(self, task_spec: TaskSpec) -> None:
         self.phase = ControllerPhase.APPROACH
+        self.phase_steps = 0
         self.grasp_trigger = None
         self.collision = None
 
@@ -189,25 +407,28 @@ class ScriptedBaselinePolicy(Policy):
             "right": 1.0,
         }
 
-        # Capture the reset orientation exactly once.
-        self.right_target_rotation = (
-            self.right_kinematics.forward_rotation()
+        reset_rotation = self.right_kinematics.forward_rotation()
+
+        assert reset_rotation[0, 0] < -0.9, (
+            "Unexpected reset orientation; measured gripper-frame "
+            "assumption is no longer valid."
         )
 
-        # Calibrate the local offset using the actual finger geometries.
+        self.right_target_rotation = self._pitched_rotation(
+            self.pitch_deg
+        )
+
         self.finger_center_offset_local = (
             self._measure_finger_center_offset()
         )
 
         diagnostics = self.adapter.get_diagnostics()
 
-        cube = np.array(
+        cube = np.asarray(
             diagnostics["cube_position"],
             dtype=float,
         )
 
-        # The cube may still be falling at reset. Anchor its target
-        # to its expected resting height.
         self.cube_anchor = np.array(
             [
                 cube[0],
@@ -217,13 +438,14 @@ class ScriptedBaselinePolicy(Policy):
             dtype=float,
         )
 
-        # These are desired positions of the finger midpoint.
         self.waypoints = {
-            "approach": self.cube_anchor + np.array(
-                [0.0, 0.0, self.waypoint_height]
+            "approach": self.finger_target(
+                ControllerPhase.APPROACH,
+                self.cube_anchor,
             ),
-            "descend": self.cube_anchor + np.array(
-                [0.0, 0.0, 0.025]
+            "descend": self.finger_target(
+                ControllerPhase.DESCEND,
+                self.cube_anchor,
             ),
         }
 
@@ -233,48 +455,27 @@ class ScriptedBaselinePolicy(Policy):
             np.round(self.finger_center_offset_local, 5),
         )
         print(
-            "Finger midpoint offset in world frame:",
+            "Finger midpoint offset in target world frame:",
             np.round(
                 self.right_target_rotation
                 @ self.finger_center_offset_local,
                 5,
             ),
         )
-
-    @classmethod
-    def _unintended_cube_contacts(cls, contacts) -> list[str]:
-        """Right-arm geoms other than fingers currently touching the cube."""
-        found = []
-
-        for pair in contacts or []:
-            if len(pair) != 2 or cls.CUBE_GEOM not in pair:
-                continue
-
-            for name in pair:
-                if (
-                    name != cls.CUBE_GEOM
-                    and str(name).startswith(cls.RIGHT_ARM_PREFIX)
-                    and "finger" not in str(name)
-                ):
-                    found.append(str(name))
-
-        return found
+        print(
+            f"Target pitch: {self.pitch_deg:.1f} degrees; "
+            f"grasp dz: {self.grasp_dz:.3f} m; "
+            f"hover height: {self.waypoint_height:.3f} m"
+        )
 
     def act(self, obs: dict[str, np.ndarray]) -> np.ndarray:
         """Return one 14D ALOHA action."""
-
         action = np.zeros(14, dtype=np.float32)
 
         action[0:6] = self.joint_targets["left"]
 
-        # Keep the left gripper open; this baseline only controls
-        # the right arm during the initial approach.
         self.gripper_commands["left"] = 1.0
         action[6] = self.gripper_commands["left"]
-
-        # Keep the right gripper open during approach and descent.
-        self.gripper_commands["right"] = 1.0
-        action[13] = self.gripper_commands["right"]
 
         diagnostics = self.adapter.get_diagnostics()
 
@@ -288,15 +489,20 @@ class ScriptedBaselinePolicy(Policy):
             dtype=float,
         )
 
-        cube_distance = diagnostics[
-            "right_gripper_cube_distance"
-        ]
+        cube_distance = float(
+            diagnostics["right_gripper_cube_distance"]
+        )
 
-        right_contact = diagnostics[
-            "right_gripper_cube_contact"
-        ]
+        right_contact = bool(
+            diagnostics["right_gripper_cube_contact"]
+        )
 
-        # Stop if the hand body (not a finger) touches the cube.
+        right_both_fingers_contact = bool(
+            diagnostics.get("right_both_fingers_contact", False)
+        )
+
+        contacts = diagnostics.get("contacts", [])
+
         if (
             self.halt_on_unintended_contact
             and self.collision is None
@@ -305,127 +511,43 @@ class ScriptedBaselinePolicy(Policy):
                 ControllerPhase.DESCEND,
             )
         ):
-            unintended = self._unintended_cube_contacts(
-                diagnostics.get("contacts", [])
+            unintended_cube = self._unintended_cube_contacts(contacts)
+            unintended_table = self._unintended_table_contacts(contacts)
+            unintended = sorted(
+                set(unintended_cube + unintended_table)
             )
 
             if unintended:
-                actual_rotation = (
-                    self.right_kinematics.forward_rotation()
+                cube_ref_for_diagnostic = self._cube_reference(
+                    cube_position
                 )
 
-                actual_joints = (
-                    self.right_kinematics.joint_positions()
-                )
-
-                if self.track_cube:
-                    diagnostic_cube_ref = np.array(
-                        [
-                            cube_position[0],
-                            cube_position[1],
-                            max(
-                                float(cube_position[2]),
-                                self.cube_rest_height,
-                            ),
-                        ],
-                        dtype=float,
-                    )
-                else:
-                    diagnostic_cube_ref = self.cube_anchor.copy()
-
-                if self.phase == ControllerPhase.APPROACH:
-                    diagnostic_height = self.waypoint_height
-                else:
-                    diagnostic_height = 0.025
-
-                desired_finger_center = (
-                    diagnostic_cube_ref
-                    + np.array([0.0, 0.0, diagnostic_height])
-                )
-
-                desired_gripper_position = (
-                    self._gripper_target_for_finger_center(
-                        desired_finger_center
-                    )
-                )
-
-                actual_finger_center = (
-                    current_position
-                    + actual_rotation @ self.finger_center_offset_local
-                )
-
-                position_error = (
-                    desired_gripper_position - current_position
-                )
-
-                orientation_error = rotation_matrix_error(
-                    self.right_target_rotation,
-                    actual_rotation,
-                )
-
-                self.collision = {
-                    "phase": self.phase.name,
-                    "geoms": sorted(set(unintended)),
-                    "cube_position": cube_position.copy(),
-                    "right_gripper_position": current_position.copy(),
-                    "right_gripper_rotation": actual_rotation.copy(),
-                    "actual_joints": actual_joints.copy(),
-                    "commanded_joints": self.joint_targets["right"].copy(),
-                    "desired_gripper_position": (
-                        desired_gripper_position.copy()
-                    ),
-                    "desired_finger_center": (
-                        desired_finger_center.copy()
-                    ),
-                    "actual_finger_center": (
-                        actual_finger_center.copy()
-                    ),
-                    "position_error": position_error.copy(),
-                    "orientation_error_rad": orientation_error.copy(),
-                    "orientation_error_norm_rad": float(
-                        np.linalg.norm(orientation_error)
-                    ),
-                }
-
-                # Hold the current arm configuration instead of
-                # continuing to push into the cube.
-                self.joint_targets["right"] = np.array(
-                    self.right_kinematics.joint_positions(),
-                    dtype=float,
+                self._record_collision(
+                    diagnostics,
+                    cube_position,
+                    current_position,
+                    cube_ref_for_diagnostic,
+                    unintended,
                 )
 
         if self.collision is not None:
-            action[0:6] = self.joint_targets["left"]
+            self.gripper_commands["right"] = 1.0
+            action[13] = self.gripper_commands["right"]
             action[7:13] = self.joint_targets["right"]
             return action.astype(np.float32)
 
-        # Use the anchored reset xy by default. Optional tracking follows
-        # live cube xy but never chases it below the expected table height.
-        if self.track_cube:
-            cube_ref = np.array(
-                [
-                    cube_position[0],
-                    cube_position[1],
-                    max(
-                        float(cube_position[2]),
-                        self.cube_rest_height,
-                    ),
-                ],
-                dtype=float,
-            )
-        else:
-            cube_ref = self.cube_anchor.copy()
+        cube_ref = self._cube_reference(cube_position)
 
-        # These targets describe where the finger midpoint should be.
-        approach_finger_target = cube_ref + np.array(
-            [0.0, 0.0, self.waypoint_height]
+        approach_finger_target = self.finger_target(
+            ControllerPhase.APPROACH,
+            cube_ref,
         )
 
-        descend_finger_target = cube_ref + np.array(
-            [0.0, 0.0, 0.025]
+        descend_finger_target = self.finger_target(
+            ControllerPhase.DESCEND,
+            cube_ref,
         )
 
-        # Convert finger-midpoint targets into gripper-link targets.
         approach_target = self._gripper_target_for_finger_center(
             approach_finger_target
         )
@@ -436,57 +558,195 @@ class ScriptedBaselinePolicy(Policy):
 
         if self.phase == ControllerPhase.APPROACH:
             target = approach_target
-
         elif self.phase == ControllerPhase.DESCEND:
             target = descend_target
-
+        elif self.phase == ControllerPhase.LIFT:
+            target = descend_target + np.array(
+                [0.0, 0.0, self.lift_height]
+            )
         else:
             target = current_position
 
         if self.phase in (
             ControllerPhase.APPROACH,
             ControllerPhase.DESCEND,
+            ControllerPhase.LIFT,
         ):
+            rate_limited_target = self._rate_limit(
+                target,
+                current_position,
+                self.CARTESIAN_MAX_STEP,
+            )
+
             self.joint_targets["right"] = (
                 self.right_kinematics.solve_pose_step(
-                    target_position=target,
+                    target_position=rate_limited_target,
                     target_rotation=self.right_target_rotation,
                     joint_target=self.joint_targets["right"],
                 )
             )
 
-            waypoint_error = np.linalg.norm(
-                target - current_position
+        actual_rotation = self.right_kinematics.forward_rotation()
+
+        orientation_error = float(
+            np.linalg.norm(
+                rotation_matrix_error(
+                    self.right_target_rotation,
+                    actual_rotation,
+                )
+            )
+        )
+
+        actual_finger_center = (
+            current_position
+            + actual_rotation @ self.finger_center_offset_local
+        )
+
+        if self.phase == ControllerPhase.APPROACH:
+            xy_error = float(
+                np.linalg.norm(
+                    approach_finger_target[:2]
+                    - actual_finger_center[:2]
+                )
+            )
+
+            position_error = float(
+                np.linalg.norm(
+                    approach_target - current_position
+                )
             )
 
             if (
-                self.phase == ControllerPhase.APPROACH
-                and waypoint_error <= self.position_tolerance
+                xy_error <= self.position_tolerance
+                and position_error <= self.position_tolerance
+                and orientation_error <= self.orientation_tolerance
             ):
-                self.phase = ControllerPhase.DESCEND
+                # Re-anchor XY at the end of approach, before descent.
+                self.cube_anchor[:2] = cube_position[:2]
+                cube_ref = self.cube_anchor.copy()
 
-            elif (
-                self.phase == ControllerPhase.DESCEND
-                and right_contact
-            ):
-                # Proximity alone is not a grasp. Require actual finger contact.
-                self.phase = ControllerPhase.GRASP
+                approach_finger_target = self.finger_target(
+                    ControllerPhase.APPROACH,
+                    cube_ref,
+                )
 
-                self.grasp_trigger = {
-                    "right_gripper_cube_contact": bool(
-                        right_contact
-                    ),
-                    "right_gripper_cube_distance": float(
-                        cube_distance
-                    ),
-                    "cube_position": cube_position.copy(),
-                    "right_gripper_position": current_position.copy(),
-                    "right_gripper_rotation": (
-                        self.right_kinematics.forward_rotation()
-                    ),
+                descend_finger_target = self.finger_target(
+                    ControllerPhase.DESCEND,
+                    cube_ref,
+                )
+
+                self.waypoints = {
+                    "approach": approach_finger_target.copy(),
+                    "descend": descend_finger_target.copy(),
                 }
 
+                descend_target = (
+                    self._gripper_target_for_finger_center(
+                        descend_finger_target
+                    )
+                )
+
+                self.phase = ControllerPhase.DESCEND
+                self.phase_steps = 0
+
+        elif self.phase == ControllerPhase.DESCEND:
+            # Translation error is equivalent in link and finger-midpoint
+            # coordinates because the calibrated offset is fixed.
+            err = descend_target - current_position
+            xy_error = float(np.linalg.norm(err[:2]))
+            z_error = float(abs(err[2]))
+
+            finger_table_contact = any(
+                len(pair) == 2
+                and "table" in pair
+                and any(
+                    str(name) in self.FINGER_GEOMS
+                    for name in pair
+                )
+                for pair in contacts or []
+            )
+
+            ready = (
+                xy_error <= 0.004
+                and (
+                    z_error <= 0.006
+                    or (
+                        finger_table_contact
+                        and z_error <= 0.015
+                    )
+                )
+            )
+
+            if ready:
+                cube_displacement = float(
+                    np.linalg.norm(cube_position - self.cube_anchor)
+                )
+
+                self.phase = ControllerPhase.GRASP
+                self.phase_steps = 0
+
+                self.grasp_trigger = {
+                    "right_gripper_cube_contact": right_contact,
+                    "right_both_fingers_contact": (
+                        right_both_fingers_contact
+                    ),
+                    "right_gripper_cube_distance": cube_distance,
+                    "cube_position": cube_position.copy(),
+                    "cube_displacement": cube_displacement,
+                    "right_gripper_position": current_position.copy(),
+                    "right_gripper_rotation": actual_rotation.copy(),
+                    "finger_center_position": actual_finger_center.copy(),
+                    "finger_error_xy": xy_error,
+                    "finger_error_z": z_error,
+                    "finger_table_contact": finger_table_contact,
+                }
+
+        if self.phase == ControllerPhase.GRASP:
+            self.phase_steps += 1
+
+            self.gripper_commands["right"] = max(
+                0.0,
+                1.0 - self.phase_steps / self.close_steps,
+            )
+
+            if (
+                self.phase_steps >= self.close_steps + 10
+                and right_both_fingers_contact
+            ):
+                self.phase = ControllerPhase.LIFT
+                self.phase_steps = 0
+
+        elif self.phase in (
+            ControllerPhase.LIFT,
+            ControllerPhase.LEFT_APPROACH,
+            ControllerPhase.LEFT_CONTACT,
+            ControllerPhase.TRANSFER_HOLD,
+            ControllerPhase.DONE,
+        ):
+            self.gripper_commands["right"] = 0.0
+
+        else:
+            self.gripper_commands["right"] = 1.0
+
+        if self.phase == ControllerPhase.LIFT:
+            lift_target_finger = (
+                descend_finger_target
+                + np.array([0.0, 0.0, self.lift_height])
+            )
+
+            lift_error = np.linalg.norm(
+                lift_target_finger - actual_finger_center
+            )
+
+            if (
+                lift_error <= self.position_tolerance
+                and cube_position[2] > self.cube_rest_height + 0.03
+                and right_both_fingers_contact
+            ):
+                self.phase = ControllerPhase.LEFT_APPROACH
+                self.phase_steps = 0
+
         action[7:13] = self.joint_targets["right"]
+        action[13] = self.gripper_commands["right"]
 
         return action.astype(np.float32)
-
