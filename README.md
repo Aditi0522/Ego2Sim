@@ -33,8 +33,7 @@ Ego2Sim/
 ├── data_audit/egodex/
 │   ├── audits/                # Stage 1 audit artifacts
 │   └── selection/             # Clip metadata and selection artifacts
-├── docs/
-│   └── phases/                # Phase-wise technical documentation
+├── docs/                      # Phase-wise technical documentation
 ├── harvest/
 │   └── output/                # Stage 2 selection and provenance artifacts
 ├── models/                    # Model-related assets/configuration
