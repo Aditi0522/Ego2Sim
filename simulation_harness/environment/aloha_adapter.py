@@ -132,6 +132,8 @@ class AlohaTransferCubeAdapter:
         def touching(geom_a, geom_b):
             return frozenset((geom_a, geom_b)) in contacts
 
+        # These two match the native gym_aloha reward exactly: it only
+        # checks one finger per arm.
         left_contact = touching(
             "red_box",
             "vx300s_left/10_left_gripper_finger",
@@ -141,6 +143,40 @@ class AlohaTransferCubeAdapter:
             "vx300s_right/10_right_gripper_finger",
         )
         table_contact = touching("red_box", "table")
+
+        finger_contacts = {
+            side: {
+                finger: touching(
+                    "red_box",
+                    f"vx300s_{side}/10_{finger}_gripper_finger",
+                )
+                for finger in ("left", "right")
+            }
+            for side in ("left", "right")
+        }
+
+        # Anything other than the four fingers and the table touching the
+        # cube (wrist, gripper body, arm links) is a failure signal.
+        finger_names = {
+            f"vx300s_{side}/10_{finger}_gripper_finger"
+            for side in ("left", "right")
+            for finger in ("left", "right")
+        }
+        cube_other_contacts = sorted(
+            {
+                name
+                for pair in contacts
+                if "red_box" in pair
+                for name in pair
+                if name not in finger_names | {"red_box", "table"}
+            }
+        )
+
+        arm_arm_contact = any(
+            any(str(n).startswith("vx300s_left/") for n in pair)
+            and any(str(n).startswith("vx300s_right/") for n in pair)
+            for pair in contacts
+        )
 
         native_reward = int(self.task.get_reward(physics))
 
@@ -157,7 +193,21 @@ class AlohaTransferCubeAdapter:
             ),
             "left_gripper_cube_contact": left_contact,
             "right_gripper_cube_contact": right_contact,
+            "left_any_finger_cube_contact": any(
+                finger_contacts["left"].values()
+            ),
+            "left_both_fingers_cube_contact": all(
+                finger_contacts["left"].values()
+            ),
+            "right_any_finger_cube_contact": any(
+                finger_contacts["right"].values()
+            ),
+            "right_both_fingers_cube_contact": all(
+                finger_contacts["right"].values()
+            ),
             "cube_table_contact": table_contact,
+            "cube_other_contacts": cube_other_contacts,
+            "arm_arm_contact": arm_arm_contact,
             "native_reward": native_reward,
             "contacts": [sorted(pair) for pair in contacts],
         }

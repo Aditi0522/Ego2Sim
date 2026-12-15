@@ -382,3 +382,248 @@ class AlohaKinematics:
             actual_joints,
         )
 
+
+# ---------------------------------------------------------------------------
+# Offline (scratch-state) inverse kinematics used by the scripted oracle.
+# ---------------------------------------------------------------------------
+
+
+def axis_angle_to_matrix(rotation_vector: np.ndarray) -> np.ndarray:
+    """Rodrigues formula: rotation vector (axis * angle) -> 3x3 matrix."""
+    rotation_vector = np.asarray(rotation_vector, dtype=np.float64)
+    angle = float(np.linalg.norm(rotation_vector))
+
+    if angle < 1e-12:
+        return np.eye(3)
+
+    axis = rotation_vector / angle
+    skew = np.array(
+        [
+            [0.0, -axis[2], axis[1]],
+            [axis[2], 0.0, -axis[0]],
+            [-axis[1], axis[0], 0.0],
+        ]
+    )
+
+    return (
+        np.eye(3)
+        + np.sin(angle) * skew
+        + (1.0 - np.cos(angle)) * (skew @ skew)
+    )
+
+
+def interpolate_rotation(
+    start: np.ndarray,
+    goal: np.ndarray,
+    fraction: float,
+) -> np.ndarray:
+    """Geodesic (slerp-equivalent) interpolation between two rotations."""
+    world_error = rotation_matrix_error(goal, start)
+    return axis_angle_to_matrix(fraction * world_error) @ start
+
+
+class ArmIKSolver:
+    """Damped least-squares IK solved on a private copy of the MuJoCo state.
+
+    Unlike ``AlohaKinematics.solve_pose_step`` this never touches the live
+    simulation: it copies the current ``qpos`` into a scratch ``MjData`` and
+    iterates to convergence there. The result is an absolute joint target
+    for a tool-centre point (TCP) given in the gripper-link frame.
+    """
+
+    def __init__(
+        self,
+        physics,
+        side: str,
+        tcp_offset: np.ndarray,
+        damping: float = 1e-3,
+        orientation_weight: float = 0.3,
+        max_iterations: int = 300,
+        max_joint_step: float = 0.2,
+        position_tolerance: float = 1e-4,
+        orientation_tolerance: float = 1e-3,
+    ):
+        if side not in ARM_CONFIGS:
+            raise ValueError(f"Unknown arm side: {side}")
+
+        self.physics = physics
+        self.model = physics.model.ptr
+        self.live_data = physics.data.ptr
+        self.data = mujoco.MjData(self.model)
+
+        self.config = ARM_CONFIGS[side]
+        self.tcp_offset = np.asarray(tcp_offset, dtype=np.float64).copy()
+
+        if self.tcp_offset.shape != (3,):
+            raise ValueError("TCP offset must have shape (3,).")
+
+        self.damping = float(damping)
+        self.orientation_weight = float(orientation_weight)
+        self.max_iterations = int(max_iterations)
+        self.max_joint_step = float(max_joint_step)
+        self.position_tolerance = float(position_tolerance)
+        self.orientation_tolerance = float(orientation_tolerance)
+
+        self.body_id = mujoco.mj_name2id(
+            self.model,
+            mujoco.mjtObj.mjOBJ_BODY,
+            self.config.body_name,
+        )
+
+        if self.body_id < 0:
+            raise RuntimeError(f"Body not found: {self.config.body_name}")
+
+        joint_ids = []
+        for name in self.config.joint_names:
+            joint_id = mujoco.mj_name2id(
+                self.model,
+                mujoco.mjtObj.mjOBJ_JOINT,
+                name,
+            )
+            if joint_id < 0:
+                raise RuntimeError(f"Joint not found: {name}")
+            joint_ids.append(joint_id)
+
+        self.qpos_addresses = np.array(
+            [self.model.jnt_qposadr[j] for j in joint_ids],
+            dtype=int,
+        )
+        self.dof_addresses = np.array(
+            [self.model.jnt_dofadr[j] for j in joint_ids],
+            dtype=int,
+        )
+        self.joint_limits = np.array(
+            [self.model.jnt_range[j] for j in joint_ids],
+            dtype=np.float64,
+        )
+
+    # -- state helpers -----------------------------------------------------
+
+    def live_joint_positions(self) -> np.ndarray:
+        return np.asarray(self.live_data.qpos)[self.qpos_addresses].copy()
+
+    def _load(self, joint_positions: np.ndarray) -> None:
+        self.data.qpos[:] = self.live_data.qpos
+        self.data.qpos[self.qpos_addresses] = joint_positions
+        mujoco.mj_kinematics(self.model, self.data)
+        mujoco.mj_comPos(self.model, self.data)
+
+    def _tcp_pose_loaded(self) -> tuple[np.ndarray, np.ndarray]:
+        rotation = self.data.xmat[self.body_id].reshape(3, 3).copy()
+        position = self.data.xpos[self.body_id] + rotation @ self.tcp_offset
+        return position, rotation
+
+    def forward(
+        self,
+        joint_positions: np.ndarray,
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """TCP world position and gripper-link rotation for given joints."""
+        self._load(np.asarray(joint_positions, dtype=np.float64))
+        return self._tcp_pose_loaded()
+
+    def live_tcp_pose(self) -> tuple[np.ndarray, np.ndarray]:
+        """TCP pose of the live simulation state."""
+        rotation = np.asarray(
+            self.live_data.xmat[self.body_id],
+            dtype=np.float64,
+        ).reshape(3, 3).copy()
+        position = (
+            np.asarray(self.live_data.xpos[self.body_id], dtype=np.float64)
+            + rotation @ self.tcp_offset
+        )
+        return position, rotation
+
+    # -- solver --------------------------------------------------------------
+
+    def solve(
+        self,
+        target_position: np.ndarray,
+        target_rotation: np.ndarray,
+        initial_joints: np.ndarray,
+    ) -> tuple[np.ndarray, dict]:
+        """Return (joint solution, report) for a TCP pose target."""
+        target_position = np.asarray(target_position, dtype=np.float64)
+        target_rotation = np.asarray(target_rotation, dtype=np.float64)
+        q = np.asarray(initial_joints, dtype=np.float64).copy()
+
+        if target_position.shape != (3,) or target_rotation.shape != (3, 3):
+            raise ValueError("Target must be a (3,) position and (3, 3) rotation.")
+
+        if not (
+            np.all(np.isfinite(target_position))
+            and np.all(np.isfinite(target_rotation))
+            and np.all(np.isfinite(q))
+        ):
+            raise ValueError("IK inputs must be finite.")
+
+        lower = self.joint_limits[:, 0]
+        upper = self.joint_limits[:, 1]
+        q = np.clip(q, lower, upper)
+
+        jacp = np.zeros((3, self.model.nv), dtype=np.float64)
+        jacr = np.zeros((3, self.model.nv), dtype=np.float64)
+
+        position_error_norm = np.inf
+        orientation_error_norm = np.inf
+        iterations = 0
+
+        for iterations in range(1, self.max_iterations + 1):
+            self._load(q)
+            position, rotation = self._tcp_pose_loaded()
+
+            position_error = target_position - position
+            orientation_error = rotation_matrix_error(target_rotation, rotation)
+
+            position_error_norm = float(np.linalg.norm(position_error))
+            orientation_error_norm = float(np.linalg.norm(orientation_error))
+
+            if (
+                position_error_norm <= self.position_tolerance
+                and orientation_error_norm <= self.orientation_tolerance
+            ):
+                break
+
+            mujoco.mj_jac(
+                self.model,
+                self.data,
+                jacp,
+                jacr,
+                position,
+                self.body_id,
+            )
+
+            jp = jacp[:, self.dof_addresses]
+            jr = jacr[:, self.dof_addresses]
+
+            weight = self.orientation_weight
+            task_jacobian = np.vstack([jp, weight * jr])
+            task_error = np.concatenate(
+                [position_error, weight * orientation_error]
+            )
+
+            delta_q = task_jacobian.T @ np.linalg.solve(
+                task_jacobian @ task_jacobian.T
+                + self.damping**2 * np.eye(6),
+                task_error,
+            )
+
+            largest = float(np.max(np.abs(delta_q)))
+            if largest > self.max_joint_step:
+                delta_q *= self.max_joint_step / largest
+
+            q = np.clip(q + delta_q, lower, upper)
+
+        converged = (
+            position_error_norm <= self.position_tolerance
+            and orientation_error_norm <= self.orientation_tolerance
+        )
+
+        report = {
+            "converged": bool(converged),
+            "iterations": iterations,
+            "position_error": position_error_norm,
+            "orientation_error": orientation_error_norm,
+        }
+
+        return q, report
+
